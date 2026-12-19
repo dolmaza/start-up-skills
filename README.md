@@ -1,6 +1,6 @@
 # start-up-skills
 
-**34 skills you invoke yourself, when you decide you want them.** No agents, no
+**35 skills you invoke yourself, when you decide you want them.** No agents, no
 slash commands, no orchestration, no requirements pipeline. You drive the work;
 a skill supplies the patterns, templates, and checklists for the thing you are
 doing right now, and then gets out of the way.
@@ -48,7 +48,8 @@ Initializing a project with the scaffolder skills always yields this structure
 ├── mobile/
 │   └── <name>-app/          # the React Native + Expo app, only when you ask for one — mobile-scaffolder
 ├── docs/                    # all documentation and related files
-│   └── IDEA.md              # the project idea and its decision log — project-idea
+│   ├── IDEA.md              # the project idea and its decision log — project-idea
+│   └── specs/               # one folder per spec, unless specs live in GitHub Issues — feature-spec
 └── docker-compose.yml       # one stack for the whole system
 ```
 
@@ -67,6 +68,25 @@ and a decision log numbered `D-001…`.
 That file is the backbone of the project. Specs and tasks cite its feature and
 decision IDs, and when the idea changes you run the skill again: it updates the
 file in place and marks superseded decisions instead of rewriting history.
+
+### Then spec each feature
+
+`feature-spec` takes one feature from `docs/IDEA.md` and grills it into a spec:
+user flows, rules, edge cases, and acceptance criteria numbered `AC-01…` that
+tasks and tests can cite. The spec names the `F-nn` and `D-nnn` IDs it
+implements, and a choice that would change the idea itself is sent back to
+`project-idea` instead of being buried in a spec.
+
+```text
+/start-up-skills:feature-spec online booking
+```
+
+Each project keeps its specs in one of two places, and the skill asks once:
+
+| Home | Where | ID |
+|---|---|---|
+| Files | `docs/specs/S-001-<slug>/SPEC.md` | `S-001` |
+| GitHub Issues | one issue per spec, labelled `spec` | the issue number |
 
 ## The constitutions (optional but recommended)
 
@@ -153,6 +173,7 @@ These cover what a phone adds. The shared React patterns — `feature-architectu
 |---|---|
 | `provider-research` | Researching an external site or API as a data source |
 | `project-idea` | Grilling an idea into `docs/IDEA.md`: numbered features and a decision log that later specs and tasks cite |
+| `feature-spec` | Grilling one IDEA.md feature into a spec with numbered acceptance criteria, as a file or a GitHub Issue labelled `spec` |
 | `grilling` | Stress-testing a plan by working the design tree one round of questions at a time |
 | `git-workflow` | Branch-and-PR discipline; main stays merge-only |
 
