@@ -1,6 +1,6 @@
 # start-up-skills
 
-**33 skills you invoke yourself, when you decide you want them.** No agents, no
+**34 skills you invoke yourself, when you decide you want them.** No agents, no
 slash commands, no orchestration, no requirements pipeline. You drive the work;
 a skill supplies the patterns, templates, and checklists for the thing you are
 doing right now, and then gets out of the way.
@@ -48,8 +48,25 @@ Initializing a project with the scaffolder skills always yields this structure
 ├── mobile/
 │   └── <name>-app/          # the React Native + Expo app, only when you ask for one — mobile-scaffolder
 ├── docs/                    # all documentation and related files
+│   └── IDEA.md              # the project idea and its decision log — project-idea
 └── docker-compose.yml       # one stack for the whole system
 ```
+
+## Start with the idea
+
+`project-idea` is the one skill worth running before any other. It reads what
+the project already says about itself (or takes your pitch, if the project is
+empty), grills you until the open decisions are settled, and writes
+`docs/IDEA.md`: problem, users, MVP features numbered `F-01…`, system shape,
+and a decision log numbered `D-001…`.
+
+```text
+/start-up-skills:project-idea a booking tool for small dental clinics
+```
+
+That file is the backbone of the project. Specs and tasks cite its feature and
+decision IDs, and when the idea changes you run the skill again: it updates the
+file in place and marks superseded decisions instead of rewriting history.
 
 ## The constitutions (optional but recommended)
 
@@ -135,6 +152,7 @@ These cover what a phone adds. The shared React patterns — `feature-architectu
 | Skill | For |
 |---|---|
 | `provider-research` | Researching an external site or API as a data source |
+| `project-idea` | Grilling an idea into `docs/IDEA.md`: numbered features and a decision log that later specs and tasks cite |
 | `grilling` | Stress-testing a plan by working the design tree one round of questions at a time |
 | `git-workflow` | Branch-and-PR discipline; main stays merge-only |
 
