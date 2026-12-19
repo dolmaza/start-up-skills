@@ -279,5 +279,10 @@ why. In files mode git keeps the history, and the report lists every change.
 
 Finish with: how many tasks were written and where; the recommended order and
 which task to start with; which tasks can run in parallel; any criteria left
-without a task and why; and any dependency on another spec's tasks. Do not
-start the work — picking up the first task is the user's call.
+without a task and why; and any dependency on another spec's tasks.
+
+End with one **next step** line: the task to pick up first, by ID and title,
+with the skills it lists — and `git-workflow` for the branch and pull request
+it should land in. If other features in IDEA.md still have no spec, mention
+that `feature-spec` is the way to the next one. Do not start the work —
+picking up the first task is the user's call.
