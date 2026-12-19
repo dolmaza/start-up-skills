@@ -1,6 +1,6 @@
 # start-up-skills
 
-**35 skills you invoke yourself, when you decide you want them.** No agents, no
+**36 skills you invoke yourself, when you decide you want them.** No agents, no
 slash commands, no orchestration, no requirements pipeline. You drive the work;
 a skill supplies the patterns, templates, and checklists for the thing you are
 doing right now, and then gets out of the way.
@@ -49,7 +49,7 @@ Initializing a project with the scaffolder skills always yields this structure
 │   └── <name>-app/          # the React Native + Expo app, only when you ask for one — mobile-scaffolder
 ├── docs/                    # all documentation and related files
 │   ├── IDEA.md              # the project idea and its decision log — project-idea
-│   └── specs/               # one folder per spec, unless specs live in GitHub Issues — feature-spec
+│   └── specs/               # one folder per spec (SPEC.md + tasks/), unless specs live in GitHub Issues — feature-spec, spec-tasks
 └── docker-compose.yml       # one stack for the whole system
 ```
 
@@ -87,6 +87,30 @@ Each project keeps its specs in one of two places, and the skill asks once:
 |---|---|---|
 | Files | `docs/specs/S-001-<slug>/SPEC.md` | `S-001` |
 | GitHub Issues | one issue per spec, labelled `spec` | the issue number |
+
+### Then break each spec into tasks
+
+`spec-tasks` turns one spec into pull-request-sized tasks. It looks at what
+the project already has, proposes a breakdown with a coverage table (every
+acceptance criterion against the task that covers it), and after your OK
+writes the tasks in a recommended order. Each task names the `AC-nn` it
+covers, the plugin skills to use, and what it depends on.
+
+```text
+/start-up-skills:spec-tasks S-001
+```
+
+Tasks live under their spec, wherever the spec lives:
+
+| Spec is | Tasks are | ID |
+|---|---|---|
+| A file | `docs/specs/S-001-<slug>/tasks/T-01-<slug>.md` | `S-001 T-01` |
+| A GitHub Issue | sub-issues of the spec issue, labelled `task` | the issue number |
+
+That closes the chain: a task cites acceptance criteria, a spec cites
+features and decisions, and `docs/IDEA.md` holds those. When the spec
+changes, run the skill again and it reconciles the tasks instead of starting
+over.
 
 ## The constitutions (optional but recommended)
 
@@ -174,6 +198,7 @@ These cover what a phone adds. The shared React patterns — `feature-architectu
 | `provider-research` | Researching an external site or API as a data source |
 | `project-idea` | Grilling an idea into `docs/IDEA.md`: numbered features and a decision log that later specs and tasks cite |
 | `feature-spec` | Grilling one IDEA.md feature into a spec with numbered acceptance criteria, as a file or a GitHub Issue labelled `spec` |
+| `spec-tasks` | Breaking a spec into pull-request-sized tasks that cite its acceptance criteria, as files beside the spec or GitHub sub-issues labelled `task` |
 | `grilling` | Stress-testing a plan by working the design tree one round of questions at a time |
 | `git-workflow` | Branch-and-PR discipline; main stays merge-only |
 

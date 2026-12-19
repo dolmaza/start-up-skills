@@ -34,7 +34,9 @@ then go to step 2 and grill on three things only: what the user wants to
 change, what else in the document that change touches (a dropped feature may
 leave a risk, a non-goal or a line in System shape out of date), and the open
 questions already listed. Everything else it settles counts as visited — do
-not re-ask it.
+not re-ask it. When the update arrives from a `feature-spec` session as one
+specific change, keep to that change and what it touches: leave the other
+open questions alone, so the user gets back to their spec quickly.
 
 **Existing project, no IDEA.md → recover the idea from the docs.** A project
 counts as existing when any of these is true:
@@ -142,6 +144,9 @@ confirmation — no separate preview; the file itself is the thing to review.
   sections — repeating them as `D-` rows only buries the real choices. One
   choice per row, with its reason; mention a rejected alternative only when
   it is likely to be proposed again.
+- **A feature whose meaning changes keeps its ID.** Reword the row in place
+  and add a decision row saying what changed and why, so specs that cite the
+  feature can see it moved.
 - **Features cut before IDEA.md existed get no F-ID.** When older docs
   describe something the user has since dropped, it goes under Non-goals with
   a decision row. `Dropped` is for features this document once listed.
