@@ -8,13 +8,16 @@ points, Data, Interfaces, Permissions, Non-functional needs, Dependencies,
 Spec decisions, Open questions.
 
 In a file, keep the "# <title>" heading and the ID line.
-In an issue, drop the "# <title>" heading (the issue has a title) and the ID line
-(the issue number is the ID).
+In an issue, drop both: the issue has its own title, and its number is the ID.
+
+Write only what the grilling session settled. Do not fill a row because the
+template has one.
 -->
 
 # <Spec title>
 
-**ID:** S-<nnn> · **Status:** <Draft | Agreed | Implemented> · **Last updated:** <YYYY-MM-DD>
+**ID:** S-<nnn>
+**Status:** <Draft | Agreed | Implemented> · **Last updated:** <YYYY-MM-DD>
 **Implements:** <F-nn, F-nn> · **Bound by:** <D-nnn, D-nnn — the IDEA.md decisions that constrain this spec, or "none">
 
 ## Goal
@@ -24,7 +27,7 @@ In an issue, drop the "# <title>" heading (the issue has a title) and the ID lin
 ## Scope
 
 - **In:** <what this spec covers>
-- **Out:** <what it deliberately leaves to another spec or to later>
+- **Out:** <what it deliberately leaves to another spec or to later, including an idea raised here that would have changed IDEA.md and was set aside>
 
 ## Users and entry points
 
@@ -77,14 +80,14 @@ In an issue, drop the "# <title>" heading (the issue has a title) and the ID lin
 
 ## Acceptance criteria
 
-<!-- One observable, testable statement each. Numbers are permanent. -->
+<!-- One observable, testable statement each. Numbers are permanent: strike through and mark "Removed" or "Replaced by AC-nn"; never renumber. -->
 
 - **AC-01** <Given … when … then …, or a plain statement that can be checked.>
 - **AC-02** <…>
 
 ## Dependencies
 
-- <Another spec, an external service, or an IDEA.md open question (Q-nn) that must be settled or built first.>
+- <Something that must exist before this can be built: another spec (say so if it is not written yet), an external service or account.>
 
 ## Spec decisions
 
@@ -96,6 +99,8 @@ In an issue, drop the "# <title>" heading (the issue has a title) and the ID lin
 
 ## Open questions
 
+<!-- Includes any IDEA.md open question (Q-nn) this spec was written around. -->
+
 | Question | Blocks |
 |---|---|
-| <what is undecided> | <which acceptance criteria or work cannot be finished without it> |
+| <what is undecided, with its Q-nn if it is an IDEA.md question> | <which acceptance criteria or work cannot be finished without it> |
