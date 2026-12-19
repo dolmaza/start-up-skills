@@ -107,8 +107,10 @@ Presentation  ─────►  Application  ─────►  Domain
     <name>-<ui>-ui/      a separate UI, named as requested (e.g. admin) — only when requested
   mobile/
     <name>-app/          the React Native + Expo app — only when requested
-  docs/                  ALL documentation and related files (these constitutions,
-                         ADRs, specs, research, runbooks)
+  docs/                  ALL documentation and related files (IDEA.md — the
+                         project idea and its decision log, written by the
+                         `project-idea` skill — these constitutions, ADRs,
+                         specs, research, runbooks)
   docker-compose.yml     one per repo (§10)
 ```
 - `[GUARD]` The repo root holds the folders `backend`, `frontend`, `mobile`,
