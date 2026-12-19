@@ -182,3 +182,10 @@ IDEA.md (a README that still promises a dropped feature) and offer to bring
 them in line — do not edit them unasked.
 Do not commit; if the user wants it committed, the `git-workflow` skill covers
 how.
+
+End with one **next step** line, so the user knows where the chain goes from
+here: the `feature-spec` skill turns a feature into a spec. Name the feature
+you would spec first — the one the others build on, or the one that delivers
+the core value — or, after an update, the features whose specs the change
+affects. If an open question blocks the obvious first feature, say that
+instead. Suggest it; do not start it.

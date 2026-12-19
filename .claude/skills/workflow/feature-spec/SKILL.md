@@ -265,3 +265,9 @@ has, its status, and anything left open with what it blocks. If this
 session changed IDEA.md or settled something another spec relies on, name the
 specs that may now be out of date and offer to update them — do not edit them
 unasked.
+
+End with one **next step** line: the `spec-tasks` skill breaks this spec into
+tasks (after an update, it reconciles the tasks the spec already has). For a
+`Draft` spec, say that tasks can be planned now for the criteria no open
+question holds up, and which question to settle for the rest. Suggest it; do
+not start it.
