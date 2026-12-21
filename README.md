@@ -1,6 +1,6 @@
 # start-up-skills
 
-**36 skills you invoke yourself, when you decide you want them.** No agents, no
+**37 skills you invoke yourself, when you decide you want them.** No agents, no
 slash commands, no orchestration, no requirements pipeline. You drive the work;
 a skill supplies the patterns, templates, and checklists for the thing you are
 doing right now, and then gets out of the way.
@@ -112,6 +112,31 @@ features and decisions, and `docs/IDEA.md` holds those. When the spec
 changes, run the skill again and it reconciles the tasks instead of starting
 over.
 
+### Then build it
+
+`implement-task` takes one ID and builds what it stands for, keeping the
+tracker in step with progress.
+
+```text
+/start-up-skills:implement-task 23      # a task: build it, one pull request
+/start-up-skills:implement-task 12      # a spec: every remaining task, one commit each, one pull request
+```
+
+| While it works | On GitHub |
+|---|---|
+| Starts | assigns the issue, labels it `in progress`, comments with the branch and plan |
+| Hits a question the spec does not answer | labels it `blocked`, comments with the question, opens a draft pull request |
+| Opens the pull request | labels it `in review`, ticks the task's "Done when" boxes, comments with what was built and verified |
+
+The pull request says `Closes #n`; merging is yours, and the skill never
+closes or merges anything itself. Run it again on the same ID to resume a
+stopped or blocked run on the same branch and pull request. For specs kept as
+files it takes `S-001` or `S-001 T-02` and records progress in each task's
+Status line.
+
+Spec issues carry GitHub's **Feature** type and task issues the **Task**
+type, next to their `spec` and `task` labels.
+
 ## The constitutions (optional but recommended)
 
 `docs/backend/ARCHITECTURE.md`, `docs/frontend/ARCHITECTURE.md` and
@@ -199,6 +224,7 @@ These cover what a phone adds. The shared React patterns — `feature-architectu
 | `project-idea` | Grilling an idea into `docs/IDEA.md`: numbered features and a decision log that later specs and tasks cite |
 | `feature-spec` | Grilling one IDEA.md feature into a spec with numbered acceptance criteria, as a file or a GitHub Issue labelled `spec` |
 | `spec-tasks` | Breaking a spec into pull-request-sized tasks that cite its acceptance criteria, as files beside the spec or GitHub sub-issues labelled `task` |
+| `implement-task` | Building a task, or every task of a spec, from its ID — with status labels, progress comments and a pull request that closes the issues |
 | `grilling` | Stress-testing a plan by working the design tree one round of questions at a time |
 | `git-workflow` | Branch-and-PR discipline; main stays merge-only |
 

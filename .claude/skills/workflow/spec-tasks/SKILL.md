@@ -230,7 +230,12 @@ in the recommended order, so they list in that order under the spec.
    (`Depends on #15`) but not later ones: where a body must mention a task
    that does not exist yet — what an enabling task unblocks, a neighbour
    under Out of scope — name it by title.
-3. Attach it to the spec. The sub-issues API wants the task's internal id,
+3. Set its type to **Task**:
+   `gh api repos/{owner}/{repo}/issues/<task-number> -X PATCH -f type=Task`.
+   The `task` label stays too — it is how the plugin's skills recognise a
+   task. If the repository has no issue types and the call is refused, carry
+   on with the label alone and tell the user once.
+4. Attach it to the spec. The sub-issues API wants the task's internal id,
    not its number, so it takes two calls: read the id, then post it.
 
    ```text
@@ -281,8 +286,8 @@ Finish with: how many tasks were written and where; the recommended order and
 which task to start with; which tasks can run in parallel; any criteria left
 without a task and why; and any dependency on another spec's tasks.
 
-End with one **next step** line: the task to pick up first, by ID and title,
-with the skills it lists — and `git-workflow` for the branch and pull request
-it should land in. If other features in IDEA.md still have no spec, mention
-that `feature-spec` is the way to the next one. Do not start the work —
-picking up the first task is the user's call.
+End with one **next step** line: the `implement-task` skill builds the work —
+give it the first task's ID to build that task alone, or the spec's ID to
+build every task in one pull request. Name the first task by ID and title.
+If other features in IDEA.md still have no spec, mention that `feature-spec`
+is the way to the next one. Do not start the work — that is the user's call.

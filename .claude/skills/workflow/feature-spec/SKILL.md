@@ -232,7 +232,16 @@ One issue per spec; the issue body is the spec.
 2. Write the filled-in template to a temporary file and create the issue:
    `gh issue create --title "<spec title>" --label spec --body-file <file>`.
    The title is the plain spec title — the label is what marks it as a spec.
-3. The **issue number is the spec's ID** (`#12`). The body carries no ID line
+3. Set the issue's type to **Feature**, so the spec shows as a feature in
+   GitHub's own lists and filters. `gh issue create` cannot set a type, so it
+   is one more call:
+   `gh api repos/{owner}/{repo}/issues/<number> -X PATCH -f type=Feature`
+   (`gh` fills in `{owner}` and `{repo}`). The `spec` label stays as well:
+   other Feature issues may exist that are not specs, and the label is how
+   the plugin's skills recognise one. If the call is refused because the
+   repository has no issue types, carry on with the label alone and tell the
+   user once.
+4. The **issue number is the spec's ID** (`#12`). The body carries no ID line
    and no title heading — the issue already shows both.
 
 The issue stays open until the spec is implemented; closing it is what
